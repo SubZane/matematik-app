@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Matematik</title>
+
+		<!-- Apple Touch Icons for iPhone/iPad home screen -->
+		<link rel="apple-touch-icon" sizes="180x180" href="180.png" />
+		<link rel="apple-touch-icon" sizes="152x152" href="152.png" />
+		<link rel="apple-touch-icon" sizes="120x120" href="120.png" />
+		<link rel="apple-touch-icon" href="120.png" />
+
+		<!-- PWA Meta Tags -->
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+		<meta name="apple-mobile-web-app-title" content="Matematik" />
+
+		<!-- Standard favicon -->
+		<link rel="icon" type="image/png" href="120.png" />
+		<!-- Google Fonts - Open Sans and Fredoka One -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Fredoka+One&display=swap" rel="stylesheet" />
+		<!-- Bootstrap 5.3 CDN -->
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+		<!-- Bootstrap Icons CDN -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+
+		<!-- Custom CSS -->
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<div class="container-fluid p-0">
+			<!-- Sticky Black Toolbar with Title and Controls -->
+			<nav class="navbar navbar-dark bg-dark sticky-top py-3">
+				<div class="container-fluid px-2 px-md-4">
+					<div class="d-flex justify-content-between align-items-center w-100">
+						<!-- App Title -->
+						<div class="text-center">
+							<i class="bi bi-heart-fill title-icon d-block"></i>
+							<h1 class="navbar-brand mb-0 text-white app-title">Matematik</h1>
+						</div>
+
+						<!-- Right-aligned Controls -->
+						<div class="d-flex align-items-start flex-wrap">
+							<!-- Number of Problems Selection -->
+							<div class="me-2 me-md-4 text-center mb-2 mb-md-0">
+								<div class="text-white mb-2"><small>ANTAL PROBLEM</small></div>
+								<div class="d-flex button-group">
+									<button class="btn btn-outline-secondary btn-sm problems-btn" data-problems="4">4</button>
+									<button class="btn btn-outline-secondary btn-sm problems-btn" data-problems="8">8</button>
+									<button class="btn btn-outline-secondary btn-sm problems-btn" data-problems="12">12</button>
+									<button class="btn btn-outline-secondary btn-sm problems-btn" data-problems="15">15</button>
+								</div>
+							</div>
+
+							<!-- Difficulty Selection -->
+							<div class="me-2 me-md-4 text-center mb-2 mb-md-0">
+								<div class="text-white mb-2"><small>SVÅRIGHETSGRAD</small></div>
+								<div class="d-flex button-group">
+									<button class="btn btn-outline-secondary btn-sm difficulty-btn" data-difficulty="1">1</button>
+									<button class="btn btn-outline-secondary btn-sm difficulty-btn" data-difficulty="2">2</button>
+									<button class="btn btn-outline-secondary btn-sm difficulty-btn" data-difficulty="3">3</button>
+									<button class="btn btn-outline-secondary btn-sm difficulty-btn" data-difficulty="4">4</button>
+									<button class="btn btn-outline-secondary btn-sm difficulty-btn" data-difficulty="5">5</button>
+								</div>
+							</div>
+
+							<!-- Operation Selection -->
+							<div class="me-2 me-md-4 text-center mb-2 mb-md-0">
+								<div class="text-white mb-2"><small>RÄKNESÄTT</small></div>
+								<div class="d-flex button-group">
+									<button type="button" class="btn btn-outline-light operation-btn" data-operation="addition">+</button>
+									<button type="button" class="btn btn-outline-light operation-btn" data-operation="subtraction">-</button>
+									<button type="button" class="btn btn-outline-light operation-btn" data-operation="multiplication">×</button>
+									<button type="button" class="btn btn-outline-light operation-btn" data-operation="division">÷</button>
+								</div>
+							</div>
+
+							<!-- New Problem Set Button -->
+							<div class="text-center">
+								<div class="text-white mb-2 d-none d-md-block"><small>&nbsp;</small></div>
+								<button type="button" class="btn btn-primary btn-sm" onclick="mathApp.generateNewProblemSet()">
+									<i class="bi bi-arrow-clockwise me-1"></i><span class="d-none d-sm-inline">Nya Problem</span><span class="d-sm-none">Nya</span>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</nav>
+
+			<!-- Main Content -->
+			<main class="container-fluid main-content">
+				<!-- Math Problems Grid -->
+				<section class="problem-section mt-4">
+					<div class="row justify-content-center mb-4">
+						<div class="col-12 col-lg-10">
+							<div id="initial-message" class="text-center mb-3">
+								<p class="lead text-muted">
+									Välj antal problem, svårighetsgrad och räknesätt från verktygsfältet ovan och tryck sedan på "Nya Problem" för att börja
+								</p>
+							</div>
+
+							<!-- Bootstrap Alert for Errors -->
+							<div id="error-alert" class="alert alert-warning alert-dismissible fade d-none" role="alert">
+								<i class="bi bi-exclamation-triangle-fill me-2"></i>
+								<span id="error-message"></span>
+								<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+							</div>
+
+							<!-- Bootstrap Alert for Success Messages -->
+							<div id="success-alert" class="alert alert-success alert-dismissible fade d-none" role="alert">
+								<i class="bi bi-check-circle-fill me-2"></i>
+								<span id="success-message"></span>
+								<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+							</div>
+
+							<!-- Bootstrap Alert for Info Messages -->
+							<div id="info-alert" class="alert alert-info alert-dismissible fade d-none" role="alert">
+								<i class="bi bi-info-circle-fill me-2"></i>
+								<span id="info-message"></span>
+								<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+							</div>
+						</div>
+					</div>
+
+					<!-- 3x3 Grid of Problems -->
+					<div class="row justify-content-center">
+						<div class="col-12 col-lg-10">
+							<div id="problems-grid" class="problems-grid d-none">
+								<!-- Problem cards will be generated here -->
+							</div>
+
+							<!-- Celebration Bunny -->
+							<div id="celebration-bunny" class="celebration-bunny">🐰</div>
+						</div>
+					</div>
+				</section>
+			</main>
+
+			<!-- Responsive Progress Footer -->
+			<footer class="bg-light border-top fixed-footer">
+				<div class="container-fluid py-2 py-md-3">
+					<div id="progress-section" class="d-none">
+						<div class="row align-items-center">
+							<div class="col-12 col-md-6 text-center text-md-start mb-2 mb-md-0">
+								<h6 class="mb-2">Rätta Svar</h6>
+								<div class="progress progress-height">
+									<div id="progress-bar" class="progress-bar bg-success progress-bar-initial" role="progressbar">
+										<span id="progress-text">0/9</span>
+									</div>
+								</div>
+							</div>
+							<div class="col-12 col-md-6 text-center text-md-end">
+								<button class="btn btn-success btn-sm btn-md-lg" id="check-all-btn">
+									<i class="bi bi-check-all me-1"></i><span class="d-none d-sm-inline">Kontrollera Alla</span><span class="d-sm-none">Kontrollera</span>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</footer>
+
+			<!-- Result Display -->
+			<section class="result-section mt-4">
+				<div class="row justify-content-center">
+					<div class="col-12 col-lg-8">
+						<div id="result-display" class="alert d-none" role="alert"></div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<!-- Bootstrap 5.3 JavaScript Bundle -->
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+		<script src="script.js"></script>
+	</body>
+</html>

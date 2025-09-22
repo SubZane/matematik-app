@@ -1,0 +1,438 @@
+/* Apply Open Sans to all text */
+body {
+	font-family: "Open Sans", sans-serif;
+}
+
+/* Special font for app title */
+.app-title {
+	font-family: "Fredoka One", cursive;
+	font-weight: 400;
+	letter-spacing: 1px;
+	font-size: 2rem;
+}
+
+/* Cute pink icon styling */
+.title-icon {
+	color: #ff69b4;
+	margin-bottom: -10px;
+	font-size: 1.725rem;
+	animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.1);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+/* Custom color scheme for button groups */
+:root {
+	--problems-color: #5fa15f; /* 20% less desaturated sage green */
+	--difficulty-color: #8a5fa1; /* 20% less desaturated lavender */
+	--operation-color: #a1845f; /* 20% less desaturated brown */
+	--primary-color: #5f7ea1; /* 20% less desaturated blue-gray */
+	--success-color: #5fa15f; /* Use problems color for success */
+	--text-primary: #4a6b4a; /* Darker version of sage green */
+}
+
+/* Override Bootstrap primary color */
+.btn-primary {
+	background-color: var(--primary-color) !important;
+	border-color: var(--primary-color) !important;
+	color: white !important;
+}
+
+.btn-primary:hover {
+	background-color: #4f6a8a !important;
+	border-color: #4f6a8a !important;
+}
+
+.btn-success {
+	background-color: var(--success-color) !important;
+	border-color: var(--success-color) !important;
+	color: white !important;
+}
+
+.btn-success:hover {
+	background-color: #4f8a4f !important;
+	border-color: #4f8a4f !important;
+}
+
+/* Use desaturated colors for text elements */
+.text-primary {
+	color: var(--text-primary) !important;
+}
+
+/* Progress bar styling */
+.progress-bar.bg-success {
+	background-color: var(--success-color) !important;
+}
+
+/* Answer input styling with desaturated color */
+.answer-input {
+	border-bottom-color: var(--primary-color) !important;
+}
+
+.answer-input:focus {
+	border-bottom-color: #4f6a8a !important;
+}
+
+/* Card border colors */
+.border-success {
+	border-color: var(--success-color) !important;
+}
+
+.border-danger {
+	border-color: #a15f5f !important; /* 20% less desaturated red */
+}
+
+/* Problems buttons styling */
+.problems-btn {
+	border-color: var(--problems-color) !important;
+	color: var(--problems-color) !important;
+}
+
+.problems-btn:hover {
+	background-color: var(--problems-color) !important;
+	border-color: var(--problems-color) !important;
+	color: white !important;
+}
+
+.problems-btn.active {
+	background-color: var(--problems-color) !important;
+	border-color: var(--problems-color) !important;
+	color: white !important;
+}
+
+/* Difficulty buttons styling */
+.difficulty-btn {
+	border-color: var(--difficulty-color) !important;
+	color: var(--difficulty-color) !important;
+}
+
+.difficulty-btn:hover {
+	background-color: var(--difficulty-color) !important;
+	border-color: var(--difficulty-color) !important;
+	color: white !important;
+}
+
+.difficulty-btn.active {
+	background-color: var(--difficulty-color) !important;
+	border-color: var(--difficulty-color) !important;
+	color: white !important;
+}
+
+/* Operation buttons styling */
+.operation-btn {
+	border-color: var(--operation-color) !important;
+	color: var(--operation-color) !important;
+}
+
+.operation-btn:hover {
+	background-color: var(--operation-color) !important;
+	border-color: var(--operation-color) !important;
+	color: white !important;
+}
+
+.operation-btn.active {
+	background-color: var(--operation-color) !important;
+	border-color: var(--operation-color) !important;
+	color: white !important;
+}
+
+.answer-input {
+	border: none;
+	border-bottom: 2px solid var(--primary-color);
+	border-radius: 0;
+	background: transparent;
+	outline: none;
+	box-shadow: none !important;
+	width: 80px;
+	text-align: center;
+	font-size: 1.25rem;
+	padding: 5px 0;
+	font-family: "Open Sans", sans-serif;
+	color: var(--text-primary);
+}
+
+/* Remove spin buttons from number input */
+.answer-input::-webkit-outer-spin-button,
+.answer-input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.answer-input[type="number"] {
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+
+.card-minimal {
+	padding: 25px 15px !important; /* Increased top and bottom padding by 10px */
+}
+
+/* Consistent button sizing for toolbar settings */
+.problems-btn,
+.difficulty-btn,
+.operation-btn {
+	min-width: 45px;
+	height: 38px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Prevent line breaks in math problems */
+.problem-text {
+	white-space: nowrap;
+	font-size: 1.25rem;
+}
+
+/* Responsive card layout */
+.problems-grid {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 1rem;
+}
+
+@media (max-width: 1200px) {
+	.problems-grid {
+		grid-template-columns: repeat(4, 1fr) !important;
+	}
+}
+
+@media (max-width: 992px) {
+	.problems-grid {
+		grid-template-columns: repeat(3, 1fr) !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.problems-grid {
+		grid-template-columns: repeat(2, 1fr) !important;
+	}
+
+	/* Smaller problem text on mobile */
+	.problem-text {
+		font-size: 1.1rem;
+	}
+
+	.answer-input {
+		width: 70px;
+		font-size: 1.1rem;
+	}
+
+	/* Make toolbar responsive on tablets */
+	.navbar .container-fluid {
+		flex-direction: column;
+		gap: 15px;
+	}
+
+	.navbar .d-flex.justify-content-between {
+		flex-direction: column;
+		width: 100%;
+		gap: 15px;
+	}
+
+	.navbar .d-flex.align-items-start {
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 10px;
+	}
+
+	.navbar .me-4 {
+		margin-right: 0 !important;
+		margin-bottom: 10px;
+	}
+
+	/* Smaller buttons on mobile */
+	.problems-btn,
+	.difficulty-btn,
+	.operation-btn {
+		min-width: 35px;
+		height: 32px;
+		font-size: 0.8rem;
+	}
+
+	.button-group {
+		gap: 3px;
+	}
+}
+
+@media (max-width: 576px) {
+	.problems-grid {
+		grid-template-columns: repeat(1, 1fr) !important;
+	}
+
+	/* Even smaller on very small screens */
+	.problem-text {
+		font-size: 1rem;
+	}
+
+	.answer-input {
+		width: 60px;
+		font-size: 1rem;
+	}
+
+	/* iPhone-specific optimizations */
+	.navbar {
+		padding: 10px 0 !important;
+	}
+
+	.navbar .container-fluid {
+		padding: 0 10px !important;
+	}
+
+	/* Stack controls vertically on small screens */
+	.navbar .d-flex.align-items-start {
+		flex-direction: column;
+		width: 100%;
+		align-items: center;
+	}
+
+	/* Smaller title for iPhone */
+	.app-title {
+		font-size: 1.5rem !important;
+	}
+
+	.title-icon {
+		font-size: 1.2rem !important;
+		margin-bottom: -8px !important;
+	}
+
+	/* Compact button groups */
+	.problems-btn,
+	.difficulty-btn,
+	.operation-btn {
+		min-width: 30px;
+		height: 28px;
+		font-size: 0.75rem;
+		padding: 2px 4px;
+	}
+
+	/* Smaller labels */
+	.navbar small {
+		font-size: 0.65rem !important;
+	}
+
+	/* Reduce card padding on mobile */
+	.card-minimal {
+		padding: 15px 10px !important;
+	}
+
+	/* Adjust main content padding */
+	.main-content {
+		padding-bottom: 140px;
+	}
+
+	/* Make progress footer more compact */
+	.fixed-footer .container-fluid {
+		padding: 8px 10px !important;
+	}
+
+	.fixed-footer h6 {
+		font-size: 0.9rem;
+		margin-bottom: 8px !important;
+	}
+
+	.progress-height {
+		height: 16px !important;
+	}
+
+	/* Smaller celebration bunny on mobile */
+	.celebration-bunny {
+		font-size: 40px;
+		margin: 15px 0;
+	}
+}
+
+/* iPhone specific - very narrow screens */
+@media (max-width: 390px) {
+	/* Ultra compact for iPhone SE and similar */
+	.navbar .d-flex.align-items-start > div {
+		width: 100%;
+		margin-bottom: 8px !important;
+	}
+
+	.button-group {
+		justify-content: center;
+		gap: 2px;
+	}
+
+	.problems-btn,
+	.difficulty-btn,
+	.operation-btn {
+		min-width: 28px;
+		height: 26px;
+		font-size: 0.7rem;
+	}
+
+	/* Even smaller text */
+	.problem-text {
+		font-size: 0.9rem;
+	}
+
+	.answer-input {
+		width: 50px;
+		font-size: 0.9rem;
+	}
+}
+
+/* Button group styling */
+.button-group {
+	gap: 5px;
+}
+
+/* Main content with bottom padding for fixed footer */
+.main-content {
+	padding-bottom: 120px;
+}
+
+/* Fixed footer styling */
+.fixed-footer {
+	position: fixed;
+	bottom: 0;
+	width: 100%;
+	z-index: 1020;
+}
+
+/* Progress bar height */
+.progress-height {
+	height: 20px;
+}
+
+/* Initial progress bar width */
+.progress-bar-initial {
+	width: 0%;
+}
+
+/* Large celebration bunny */
+.celebration-bunny {
+	font-size: 60px;
+	text-align: center;
+	margin: 20px 0;
+	animation: bounce 1s infinite;
+	display: none;
+}
+
+@keyframes bounce {
+	0%,
+	20%,
+	50%,
+	80%,
+	100% {
+		transform: translateY(0);
+	}
+	40% {
+		transform: translateY(-10px);
+	}
+	60% {
+		transform: translateY(-5px);
+	}
+}
